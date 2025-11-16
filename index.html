@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chronometer Pro — Kalvin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="pro-chrono" id="proChrono">
+    <header class="header-row">
+      <h1 class="title">Chronometer Pro</h1>
+      <button id="themeToggle" class="themeBtn" title="Switch theme (random)">تغییر تم</button>
+    </header>
+
+    <section class="top">
+      <canvas id="progressArc" width="260" height="260" aria-hidden="true"></canvas>
+      <div id="proTime" class="display" role="timer" aria-live="polite">00:00:00.000</div>
+    </section>
+
+    <section class="controls">
+      <button id="startStop" class="control primary">Start</button>
+      <button id="lap" class="control">Lap</button>
+      <button id="split" class="control">Split</button>
+      <button id="reset" class="control danger">Reset</button>
+    </section>
+
+    <section class="stats">
+      <div>Best: <span id="best">—</span></div>
+      <div>Worst: <span id="worst">—</span></div>
+      <div>Avg: <span id="avg">—</span></div>
+    </section>
+
+    <ul class="laps" id="laps" aria-label="Laps list"></ul>
+
+    <div class="bottom-row">
+      <button id="downloadCSV" class="export">Download CSV</button>
+      <div class="hint">Space = Start/Stop · L = Lap · S = Split · R = Reset</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

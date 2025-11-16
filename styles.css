@@ -1,0 +1,171 @@
+/* styles.css - European Pro look, responsive and clean */
+
+/* CSS variables that JS will override for random themes */
+:root{
+  --bg: #0f1115;
+  --panel: rgba(255,255,255,0.06);
+  --fg: #f0f4fa;
+  --muted: rgba(255,255,255,0.7);
+  --accent: #4fa3ff;
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  color:var(--fg);
+}
+
+/* panel */
+.pro-chrono{
+  width: 460px;
+  max-width:94vw;
+  padding:26px;
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55);
+  transition: background 450ms ease, color 450ms ease;
+}
+
+/* header */
+.header-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.title{
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:0.6px;
+  margin:0;
+  color:var(--fg);
+}
+.themeBtn{
+  padding:8px 12px;
+  border-radius:10px;
+  border:none;
+  background: rgba(255,255,255,0.06);
+  color:var(--fg);
+  cursor:pointer;
+  font-size:13px;
+}
+.themeBtn:hover{ transform: translateY(-2px) }
+
+/* top area */
+.top{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:6px;
+}
+#progressArc{
+  width: 200px;
+  height:200px;
+  border-radius:50%;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6));
+}
+.display{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  font-size:28px;
+  font-weight:600;
+  pointer-events:none;
+  color:var(--fg);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+  top: calc(50% - 16px);
+}
+
+/* controls */
+.controls{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:10px;
+  margin-top:12px;
+}
+.control{
+  padding:12px 10px;
+  border-radius:10px;
+  border:none;
+  background: rgba(255,255,255,0.06);
+  color:var(--fg);
+  font-size:15px;
+  cursor:pointer;
+  transition:transform 150ms ease, background 150ms ease;
+}
+.control:hover{ transform: translateY(-4px); background: rgba(255,255,255,0.10) }
+.control.primary{ background: linear-gradient(90deg, var(--accent), #5fb0ff); color:#00101a; font-weight:700; box-shadow: 0 8px 22px rgba(79,163,255,0.14) }
+.control.danger{ background: linear-gradient(90deg, var(--danger), #ff8a8a); color:#100; font-weight:700; box-shadow: 0 8px 22px rgba(255,107,107,0.10) }
+
+/* stats */
+.stats{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:16px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* laps */
+.laps{
+  margin-top:14px;
+  max-height:200px;
+  overflow:auto;
+  padding:0;
+  list-style:none;
+}
+.laps li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+  margin-bottom:8px;
+  border-radius:8px;
+  background: rgba(255,255,255,0.03);
+  color:var(--fg);
+  font-size:14px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+/* bottom row */
+.bottom-row{
+  margin-top:14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+.export{
+  padding:10px 12px;
+  border-radius:10px;
+  border:none;
+  background: linear-gradient(90deg, rgba(79,163,255,0.12), rgba(0,0,0,0.02));
+  color:var(--fg);
+  cursor:pointer;
+  font-size:14px;
+}
+.hint{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* responsive */
+@media (max-width:520px){
+  .pro-chrono{ padding:18px }
+  .display{ font-size:20px }
+  .controls{ gap:8px }
+}
